@@ -1,0 +1,90 @@
+.meridian-text-image {
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-text-image__grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+}
+
+@media (min-width: 900px) {
+	.meridian-text-image__grid {
+		gap: var(--wp--preset--spacing--50);
+	}
+
+	.meridian-text-image:not(.is-text-only) .meridian-text-image__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* No image: one centred reading column, so the band has no empty half. */
+.meridian-text-image.is-text-only .meridian-text-image__text {
+	width: 100%;
+	max-width: 46rem;
+	margin-inline: auto;
+}
+
+.meridian-text-image__heading {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+}
+
+.meridian-text-image__body {
+	margin-top: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.6;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-text-image__body > :first-child {
+	margin-top: 0;
+}
+
+.meridian-text-image__body > :last-child {
+	margin-bottom: 0;
+}
+
+.meridian-text-image__body p,
+.meridian-text-image__body ul,
+.meridian-text-image__body ol {
+	margin: 0 0 1.1em;
+}
+
+.meridian-text-image__body ul,
+.meridian-text-image__body ol {
+	padding-left: 1.25em;
+}
+
+.meridian-text-image__body li + li {
+	margin-top: 0.4em;
+}
+
+.meridian-text-image__body a {
+	color: var(--wp--preset--color--accent-deep);
+	text-underline-offset: 0.2em;
+}
+
+.meridian-text-image__actions {
+	margin: var(--wp--preset--spacing--40) 0 0;
+}
+
+.meridian-text-image__media {
+	margin: 0;
+}
+
+.meridian-text-image__img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 20px;
+	box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--wp--preset--color--ink) 45%, transparent);
+}

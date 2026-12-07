@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/faq",
+  "title": "FAQ",
+  "description": "Questions and answers that open on click. Also feeds FAQ structured data.",
+  "category": "meridian-sections",
+  "icon": "editor-help",
+  "keywords": ["questions", "answers", "accordion"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

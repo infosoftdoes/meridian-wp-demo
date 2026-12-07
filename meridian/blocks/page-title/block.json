@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/page-title",
+  "title": "Page title",
+  "description": "The page's h1, shown only when the page has no Hero block.",
+  "category": "meridian-sections",
+  "icon": "heading",
+  "supports": { "autoRegister": true, "html": false, "inserter": false },
+  "usesContext": ["postId"],
+  "render": "file:./render.php",
+  "style": "file:./style.css"
+}

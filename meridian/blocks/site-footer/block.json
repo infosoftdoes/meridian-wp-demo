@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/site-footer",
+  "title": "Site footer",
+  "description": "Tagline, contact details, footer menu and copyright from the site details.",
+  "category": "meridian-sections",
+  "icon": "align-wide",
+  "supports": { "autoRegister": true, "html": false, "inserter": false, "multiple": false },
+  "render": "file:./render.php",
+  "style": "file:./style.css"
+}

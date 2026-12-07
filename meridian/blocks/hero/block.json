@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/hero",
+  "title": "Hero",
+  "description": "Page opening band: heading, intro and two buttons.",
+  "category": "meridian-sections",
+  "icon": "cover-image",
+  "keywords": ["banner", "header", "intro"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

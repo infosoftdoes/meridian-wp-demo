@@ -1,0 +1,34 @@
+.meridian-page-title {
+	/* Lines up with the header and the section blocks: wide column inside the page gutter. */
+	width: min(100% - 2 * var(--wp--style--root--padding-left, 0px), var(--wp--style--global--wide-size, 1200px));
+	max-width: none;
+	margin: 0 auto;
+	padding: var(--wp--preset--spacing--50) 0 var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--display);
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-page-title::after {
+	content: "";
+	display: block;
+	width: 4rem;
+	height: 0.3rem;
+	margin-top: var(--wp--preset--spacing--30);
+	background: var(--wp--preset--color--accent);
+}
+
+.meridian-page-title__lede {
+	width: min(100% - 2 * var(--wp--style--root--padding-left, 0px), var(--wp--style--global--wide-size, 1200px));
+	margin: 0 auto;
+	padding-bottom: var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-page-title__lede p {
+	max-width: 46rem;
+	margin: 0 0 var(--wp--preset--spacing--30);
+}

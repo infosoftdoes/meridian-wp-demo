@@ -1,0 +1,78 @@
+.meridian-hero {
+	position: relative;
+	overflow: hidden;
+	padding: clamp(4.5rem, 10vw, 9rem) var(--wp--preset--spacing--30);
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--sand);
+}
+
+.meridian-hero--light {
+	background: var(--wp--preset--color--sand);
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-hero--light .meridian-hero__eyebrow {
+	color: var(--wp--preset--color--accent-deep);
+}
+
+.meridian-hero__bg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.meridian-hero.has-bg::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background: color-mix(in srgb, var(--wp--preset--color--ink) 70%, transparent);
+}
+
+.meridian-hero.has-bg.meridian-hero--light::before {
+	background: color-mix(in srgb, var(--wp--preset--color--sand) 80%, transparent);
+}
+
+.meridian-hero__inner {
+	position: relative;
+	z-index: 2;
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin: 0 auto;
+}
+
+.meridian-hero__eyebrow {
+	margin: 0 0 1.25rem;
+	color: var(--wp--preset--color--accent);
+	font: 700 var(--wp--preset--font-size--small)/1.2 var(--wp--preset--font-family--body);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.meridian-hero__heading {
+	max-width: 18ch;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--display);
+	font-weight: 600;
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+	color: inherit;
+}
+
+.meridian-hero__intro {
+	max-width: 56ch;
+	margin: 1.75rem 0 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+	opacity: 0.92;
+}
+
+.meridian-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-top: var(--wp--preset--spacing--40);
+}

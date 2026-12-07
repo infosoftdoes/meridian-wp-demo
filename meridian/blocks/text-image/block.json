@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/text-image",
+  "title": "Text and image",
+  "description": "Two columns: heading, body copy and an optional button beside a rounded image.",
+  "category": "meridian-sections",
+  "icon": "align-pull-left",
+  "keywords": ["split", "feature", "image"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

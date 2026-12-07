@@ -1,0 +1,103 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "custom": false,
+      "customGradient": false,
+      "customDuotone": false,
+      "palette": [
+        { "slug": "ink", "name": "Ink", "color": "#0f1f3d" },
+        { "slug": "accent", "name": "Accent", "color": "#c8742c" },
+        { "slug": "accent-deep", "name": "Accent deep", "color": "#9a5419" },
+        { "slug": "sand", "name": "Sand", "color": "#f6f1ea" },
+        { "slug": "mist", "name": "Mist", "color": "#eef2f6" },
+        { "slug": "paper", "name": "Paper", "color": "#ffffff" },
+        { "slug": "slate", "name": "Slate", "color": "#475569" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "fluid": false,
+      "fontFamilies": [
+        {
+          "slug": "display",
+          "name": "Fraunces",
+          "fontFamily": "\"Fraunces\", Georgia, serif",
+          "fontFace": [
+            {
+              "fontFamily": "Fraunces",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/fraunces-latin-wght-normal.woff2"]
+            }
+          ]
+        },
+        {
+          "slug": "body",
+          "name": "Inter",
+          "fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Inter",
+              "fontWeight": "100 900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": ["file:./assets/fonts/inter-latin-wght-normal.woff2"]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "small", "name": "Small", "size": "0.9rem" },
+        { "slug": "base", "name": "Base", "size": "1.0625rem" },
+        { "slug": "large", "name": "Large", "size": "1.375rem" },
+        { "slug": "x-large", "name": "Extra large", "size": "clamp(1.75rem, 3vw, 2.5rem)" },
+        { "slug": "display", "name": "Display", "size": "clamp(2.5rem, 6vw, 4.5rem)" }
+      ]
+    },
+    "spacing": {
+      "customSpacingSize": false,
+      "defaultSpacingSizes": false,
+      "spacingSizes": [
+        { "slug": "20", "name": "Small", "size": "0.75rem" },
+        { "slug": "30", "name": "Medium", "size": "1.5rem" },
+        { "slug": "40", "name": "Large", "size": "2.5rem" },
+        { "slug": "50", "name": "Extra large", "size": "4rem" },
+        { "slug": "60", "name": "Section", "size": "6rem" }
+      ]
+    },
+    "layout": { "contentSize": "760px", "wideSize": "1200px" }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)",
+      "fontSize": "var(--wp--preset--font-size--base)",
+      "lineHeight": "1.65"
+    },
+    "spacing": { "padding": { "left": "var(--wp--preset--spacing--30)", "right": "var(--wp--preset--spacing--30)" } },
+    "elements": {
+      "heading": {
+        "typography": { "fontFamily": "var(--wp--preset--font-family--display)", "fontWeight": "600", "lineHeight": "1.15" }
+      },
+      "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--display)" } },
+      "h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
+      "link": {
+        "color": { "text": "var(--wp--preset--color--accent-deep)" },
+        ":hover": { "typography": { "textDecoration": "underline" } }
+      }
+    }
+  },
+  "templateParts": [
+    { "name": "header", "title": "Header", "area": "header" },
+    { "name": "footer", "title": "Footer", "area": "footer" }
+  ]
+}

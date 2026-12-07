@@ -1,0 +1,146 @@
+/* Shared by every Meridian block: editor placeholder and buttons. */
+.meridian-placeholder {
+	padding: var(--wp--preset--spacing--30);
+	border: 2px dashed var(--wp--preset--color--accent-deep);
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 10%, var(--wp--preset--color--paper));
+	color: var(--wp--preset--color--ink);
+	font: 600 var(--wp--preset--font-size--base)/1.4 var(--wp--preset--font-family--body);
+}
+
+.meridian-btn {
+	display: inline-block;
+	padding: 0.95rem 1.75rem;
+	border: 2px solid transparent;
+	border-radius: 2px;
+	font: 600 var(--wp--preset--font-size--base)/1.2 var(--wp--preset--font-family--body);
+	letter-spacing: 0.01em;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+a.meridian-btn--solid,
+a.meridian-btn--solid:hover {
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-btn--solid {
+	background: var(--wp--preset--color--accent);
+	border-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-btn--solid:hover {
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 85%, var(--wp--preset--color--paper));
+	border-color: color-mix(in srgb, var(--wp--preset--color--accent) 85%, var(--wp--preset--color--paper));
+	text-decoration: none;
+}
+
+a.meridian-btn--outline,
+a.meridian-btn--outline:hover {
+	color: inherit;
+	border-color: currentColor;
+	background: transparent;
+}
+
+.meridian-btn--outline:hover {
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	text-decoration: none;
+}
+
+/* Shared section rhythm (ruling R10): one rule, scaled down on phones. */
+.meridian-section {
+	padding: var(--wp--preset--spacing--60) var(--wp--preset--spacing--30);
+}
+
+@media (max-width: 781px) {
+	.meridian-section {
+		padding-top: var(--wp--preset--spacing--50);
+		padding-bottom: var(--wp--preset--spacing--50);
+	}
+}
+
+.meridian-section__inner {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+	margin: 0 auto;
+}
+
+.meridian-section__head {
+	max-width: 46rem;
+	margin-bottom: var(--wp--preset--spacing--50);
+}
+
+.meridian-section__heading {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	color: inherit;
+}
+
+.meridian-section__intro {
+	margin: 1.25rem 0 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+	color: var(--wp--preset--color--slate);
+}
+
+/* Header, content and footer sit flush; each band owns its own spacing. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+/* Insights list (index.html): one row per post, a strong title and its excerpt. */
+.meridian-post-list {
+	width: min(100% - 2 * var(--wp--style--root--padding-left, 0px), var(--wp--style--global--wide-size, 1200px));
+	margin: 0 auto;
+	padding-bottom: var(--wp--preset--spacing--60);
+}
+
+.meridian-post-list .wp-block-post-template {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.meridian-post-list .wp-block-post {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+	margin: 0;
+	padding: var(--wp--preset--spacing--40) 0;
+	border-top: 3px solid var(--wp--preset--color--ink);
+}
+
+.meridian-post-list .wp-block-post-title {
+	max-width: 46rem;
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--x-large);
+	font-weight: 600;
+	line-height: 1.15;
+}
+
+.meridian-post-list .wp-block-post-title a {
+	color: var(--wp--preset--color--ink);
+	text-decoration: none;
+}
+
+.meridian-post-list .wp-block-post-title a:hover,
+.meridian-post-list .wp-block-post-title a:focus-visible {
+	color: var(--wp--preset--color--accent-deep);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.meridian-post-list .wp-block-post-excerpt {
+	max-width: 46rem;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.55;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-post-list .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}

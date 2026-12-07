@@ -1,0 +1,101 @@
+.meridian-faq {
+	background: var(--wp--preset--color--paper);
+}
+
+.meridian-faq__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--20);
+	max-width: 56rem;
+}
+
+.meridian-faq__item {
+	background: var(--wp--preset--color--mist);
+	border-left: 5px solid transparent;
+	transition: border-color 0.15s, background-color 0.15s;
+}
+
+.meridian-faq__item[open] {
+	border-left-color: var(--wp--preset--color--accent);
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 8%, var(--wp--preset--color--paper));
+}
+
+.meridian-faq__question {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--30);
+	padding: 1.5rem var(--wp--preset--spacing--30);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--wp--preset--color--ink);
+	cursor: pointer;
+	list-style: none;
+}
+
+.meridian-faq__question::-webkit-details-marker {
+	display: none;
+}
+
+/* Plus when closed, minus when open, in an accent disc. Drawn here so it follows the palette. */
+.meridian-faq__question::after {
+	content: "+";
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	background: var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: 1.5rem;
+	font-weight: 600;
+	line-height: 1;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-faq__item[open] > .meridian-faq__question::after {
+	content: "\2212";
+}
+
+.meridian-faq__question:hover {
+	color: var(--wp--preset--color--accent-deep);
+}
+
+.meridian-faq__question:focus-visible {
+	outline: 3px solid var(--wp--preset--color--ink);
+	outline-offset: -3px;
+}
+
+.meridian-faq__answer {
+	padding: 0 var(--wp--preset--spacing--30) 1.75rem;
+	max-width: 46rem;
+	line-height: 1.65;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-faq__answer > :first-child {
+	margin-top: 0;
+}
+
+.meridian-faq__answer > :last-child {
+	margin-bottom: 0;
+}
+
+.meridian-faq__answer a {
+	color: var(--wp--preset--color--accent-deep);
+	text-decoration: underline;
+}
+
+.meridian-faq__answer ul,
+.meridian-faq__answer ol {
+	padding-left: 1.4rem;
+}
+
+.meridian-faq__answer blockquote {
+	margin: 1rem 0;
+	padding-left: 1rem;
+	border-left: 3px solid var(--wp--preset--color--accent);
+	font-style: italic;
+}

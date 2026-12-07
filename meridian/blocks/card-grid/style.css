@@ -1,0 +1,118 @@
+.meridian-card-grid {
+	background: var(--wp--preset--color--mist);
+}
+
+.meridian-card-grid__grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+	.meridian-card-grid__grid--cols-2,
+	.meridian-card-grid__grid--cols-3,
+	.meridian-card-grid__grid--cols-4 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 960px) {
+	.meridian-card-grid__grid--cols-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.meridian-card-grid__grid--cols-4 {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+.meridian-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--wp--preset--color--paper);
+	border-top: 5px solid var(--wp--preset--color--accent);
+	box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--wp--preset--color--ink) 28%, transparent);
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.meridian-card.has-link:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 20px 40px -14px color-mix(in srgb, var(--wp--preset--color--ink) 40%, transparent);
+}
+
+.meridian-card__media {
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+}
+
+.meridian-card__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.meridian-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: var(--wp--preset--spacing--30);
+}
+
+.meridian-card__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.25rem;
+	height: 3.25rem;
+	margin-bottom: 1.25rem;
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 18%, var(--wp--preset--color--paper));
+	color: var(--wp--preset--color--accent-deep);
+}
+
+.meridian-card__icon svg {
+	width: 1.6rem;
+	height: 1.6rem;
+}
+
+.meridian-card__title {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-card__text {
+	margin: 0.75rem 0 0;
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 1.55;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-card__more {
+	margin-top: auto;
+	padding-top: 1.25rem;
+	font-weight: 700;
+	color: var(--wp--preset--color--accent-deep);
+	text-decoration: none;
+}
+
+.meridian-card__more::after {
+	content: " \2192";
+}
+
+/* Stretched link: the whole card is the click target. */
+.meridian-card__more::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.meridian-card__more:hover {
+	text-decoration: underline;
+}

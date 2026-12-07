@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/steps",
+  "title": "Process steps",
+  "description": "Numbered steps with a connecting rule.",
+  "category": "meridian-sections",
+  "icon": "editor-ol",
+  "keywords": ["process", "timeline", "how it works"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

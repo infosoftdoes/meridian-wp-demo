@@ -1,0 +1,80 @@
+.meridian-testimonial {
+	background: var(--wp--preset--color--sand);
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-testimonial__figure {
+	position: relative;
+	max-width: 62rem;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.meridian-testimonial__mark {
+	display: block;
+	height: 0.55em;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(6rem, 14vw, 10rem);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--wp--preset--color--accent);
+}
+
+.meridian-testimonial__quote {
+	margin: var(--wp--preset--spacing--30) 0 0;
+	padding: 0;
+	border: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+	font-weight: 500;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-testimonial__who {
+	display: flex;
+	align-items: center;
+	gap: var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.meridian-testimonial__photo,
+.meridian-testimonial__initials {
+	flex: none;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 50%;
+}
+
+.meridian-testimonial__photo {
+	object-fit: cover;
+}
+
+.meridian-testimonial__initials {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--sand);
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	letter-spacing: 0.02em;
+}
+
+.meridian-testimonial__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+}
+
+.meridian-testimonial__name {
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+}
+
+.meridian-testimonial__byline {
+	font-size: var(--wp--preset--font-size--base);
+	color: var(--wp--preset--color--slate);
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/site-header",
+  "title": "Site header",
+  "description": "Brand, primary menu, language switcher and mobile menu button.",
+  "category": "meridian-sections",
+  "icon": "align-wide",
+  "supports": { "autoRegister": true, "html": false, "inserter": false, "multiple": false },
+  "render": "file:./render.php",
+  "style": "file:./style.css",
+  "viewScript": "file:./view.js"
+}

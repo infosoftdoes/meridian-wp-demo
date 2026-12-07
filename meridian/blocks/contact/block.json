@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/contact",
+  "title": "Contact",
+  "description": "Contact details beside a Fluent Forms form chosen from a list.",
+  "category": "meridian-sections",
+  "icon": "email",
+  "keywords": ["form", "contact", "inquiry"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

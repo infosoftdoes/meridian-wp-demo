@@ -1,0 +1,41 @@
+.meridian-stats {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--sand);
+}
+
+.meridian-stats__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--30);
+	margin: 0;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 900px) {
+	.meridian-stats__list {
+		grid-template-columns: repeat(var(--stats), minmax(0, 1fr));
+	}
+}
+
+.meridian-stat {
+	padding-left: var(--wp--preset--spacing--30);
+	border-left: 4px solid var(--wp--preset--color--accent);
+}
+
+.meridian-stat__figure {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--display);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--wp--preset--color--sand);
+}
+
+.meridian-stat__label {
+	margin: 0.75rem 0 0;
+	font-size: var(--wp--preset--font-size--base);
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: color-mix(in srgb, var(--wp--preset--color--sand) 78%, transparent);
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/stats",
+  "title": "Stats strip",
+  "description": "Dark band with two to four large figures.",
+  "category": "meridian-sections",
+  "icon": "chart-bar",
+  "keywords": ["numbers", "figures", "metrics"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

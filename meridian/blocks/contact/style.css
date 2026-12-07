@@ -1,0 +1,161 @@
+.meridian-contact {
+	background: var(--wp--preset--color--ink);
+	color: var(--wp--preset--color--paper);
+}
+
+.meridian-contact__grid {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+}
+
+@media (min-width: 900px) {
+	.meridian-contact__grid {
+		gap: var(--wp--preset--spacing--50);
+	}
+
+	.meridian-contact:not(.is-no-form) .meridian-contact__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.meridian-contact .meridian-contact__intro {
+	color: color-mix(in srgb, var(--wp--preset--color--paper) 80%, transparent);
+}
+
+.meridian-contact__details {
+	display: grid;
+	gap: var(--wp--preset--spacing--30);
+	margin: var(--wp--preset--spacing--40) 0 0;
+	padding: 0;
+}
+
+.meridian-contact__detail dt {
+	margin: 0 0 0.25rem;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--accent);
+}
+
+.meridian-contact__detail dd {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.4;
+}
+
+.meridian-contact__detail a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+}
+
+.meridian-contact__detail a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+/* The form sits on a paper card so Fluent Forms' own light styling stays legible on the dark band. */
+.meridian-contact__form {
+	padding: var(--wp--preset--spacing--40);
+	border-radius: 20px;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+	box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--wp--preset--color--ink) 70%, transparent);
+}
+
+@media (max-width: 781px) {
+	.meridian-contact__form {
+		padding: var(--wp--preset--spacing--30);
+	}
+}
+
+/* Selectors carry .meridian-contact plus .fluentform so they win over the plugin's stylesheet. */
+.meridian-contact .fluentform .ff-el-group {
+	margin-bottom: var(--wp--preset--spacing--30);
+}
+
+.meridian-contact .fluentform .ff-el-input--label label {
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-contact .fluentform .ff-el-form-control {
+	padding: 0.85rem 1rem;
+	border: 2px solid color-mix(in srgb, var(--wp--preset--color--ink) 25%, var(--wp--preset--color--paper));
+	border-radius: 2px;
+	background: var(--wp--preset--color--paper);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--base);
+	line-height: 1.4;
+	color: var(--wp--preset--color--ink);
+	box-shadow: none;
+}
+
+.meridian-contact .fluentform .ff-el-form-control::placeholder {
+	color: var(--wp--preset--color--slate);
+	opacity: 1;
+}
+
+.meridian-contact .fluentform .ff-el-form-control:focus {
+	border-color: var(--wp--preset--color--accent-deep);
+	outline: 3px solid color-mix(in srgb, var(--wp--preset--color--accent) 45%, transparent);
+	outline-offset: 0;
+	background: var(--wp--preset--color--paper);
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-contact .fluentform .ff_tc_label,
+.meridian-contact .fluentform .ff-el-form-check-label {
+	font-size: var(--wp--preset--font-size--small);
+	line-height: 1.5;
+	color: var(--wp--preset--color--slate);
+}
+
+.meridian-contact .fluentform .ff-el-is-error .ff-el-form-control {
+	border-color: var(--wp--preset--color--accent-deep);
+}
+
+.meridian-contact .fluentform .error.text-danger,
+.meridian-contact .fluentform .ff-el-is-error .text-danger {
+	margin-top: 0.35rem;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 600;
+	color: var(--wp--preset--color--accent-deep);
+}
+
+.meridian-contact .fluentform .ff-btn-submit:not(.ff_btn_no_style) {
+	padding: 0.95rem 1.75rem;
+	border: 2px solid var(--wp--preset--color--accent);
+	border-radius: 2px;
+	background: var(--wp--preset--color--accent);
+	font-family: var(--wp--preset--font-family--body);
+	font-size: var(--wp--preset--font-size--base);
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--wp--preset--color--ink);
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.meridian-contact .fluentform .ff-btn-submit:not(.ff_btn_no_style):hover,
+.meridian-contact .fluentform .ff-btn-submit:not(.ff_btn_no_style):focus-visible {
+	border-color: color-mix(in srgb, var(--wp--preset--color--accent) 85%, var(--wp--preset--color--paper));
+	background: color-mix(in srgb, var(--wp--preset--color--accent) 85%, var(--wp--preset--color--paper));
+	color: var(--wp--preset--color--ink);
+	opacity: 1;
+}
+
+.meridian-contact .fluentform .ff-message-success {
+	margin: 0;
+	padding: var(--wp--preset--spacing--30);
+	border: 0;
+	border-left: 5px solid var(--wp--preset--color--accent);
+	background: var(--wp--preset--color--mist);
+	font-size: var(--wp--preset--font-size--large);
+	line-height: 1.5;
+	color: var(--wp--preset--color--ink);
+	box-shadow: none;
+}

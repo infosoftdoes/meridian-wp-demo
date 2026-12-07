@@ -1,0 +1,14 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "meridian/card-grid",
+  "title": "Card grid",
+  "description": "Cards in a grid: icon or image, title, text and an optional link.",
+  "category": "meridian-sections",
+  "icon": "grid-view",
+  "keywords": ["cards", "services", "features"],
+  "acf": { "mode": "preview", "renderTemplate": "render.php" },
+  "supports": { "anchor": true, "align": ["full"], "mode": false, "html": false },
+  "attributes": { "align": { "type": "string", "default": "full" } },
+  "style": "file:./style.css"
+}

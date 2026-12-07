@@ -1,0 +1,66 @@
+.meridian-steps {
+	background: var(--wp--preset--color--sand);
+}
+
+.meridian-steps__list {
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	grid-template-columns: 1fr;
+}
+
+.meridian-step {
+	position: relative;
+	margin: 0;
+}
+
+.meridian-step__num {
+	display: block;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--display);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--wp--preset--color--accent);
+}
+
+.meridian-step__title {
+	margin: 1rem 0 0;
+	font-family: var(--wp--preset--font-family--display);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-step__text {
+	margin: 0.6rem 0 0;
+	line-height: 1.55;
+	color: var(--wp--preset--color--slate);
+}
+
+/* Desktop: steps sit in one row, each numeral followed by a rule that joins it to the next step. */
+@media (min-width: 900px) {
+	.meridian-steps__list {
+		grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--30);
+	}
+
+	.meridian-step__num {
+		display: flex;
+		align-items: center;
+		gap: var(--wp--preset--spacing--20);
+	}
+
+	.meridian-step__num::after {
+		content: "";
+		flex: 1;
+		height: 3px;
+		background: var(--wp--preset--color--ink);
+	}
+
+	.meridian-step:last-child .meridian-step__num::after {
+		display: none;
+	}
+}
