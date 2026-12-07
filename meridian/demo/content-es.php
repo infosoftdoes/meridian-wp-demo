@@ -226,7 +226,7 @@ function meridian_content_es( callable $url, array $img, int $form ): array {
 						array( 'figure' => '1.100', 'label' => 'Declaraciones federales y estatales presentadas cada año' ),
 						array( 'figure' => 'US$61', 'label' => 'Millones en créditos por investigación reclamados desde 2015' ),
 						array( 'figure' => '31', 'label' => 'Estados en los que declaran nuestros clientes' ),
-						array( 'figure' => '0', 'label' => 'Créditos por investigación rechazados por completo en una auditoría' ),
+						array( 'figure' => '210', 'label' => 'Estudios de créditos por investigación realizados desde 2015' ),
 					),
 				)
 			),
@@ -754,5 +754,31 @@ function meridian_content_es( callable $url, array $img, int $form ): array {
 	return array(
 		'pages' => $pages,
 		'posts' => $posts,
+		'seo'   => meridian_seo_es(),
+	);
+}
+
+/**
+ * Rank Math focus keyword, meta description and, where the page title lacks the keyword, SEO
+ * title per seed key (Spanish). The seed stores them as post meta.
+ *
+ * @return array<string,array<string,string>>
+ */
+function meridian_seo_es(): array {
+	return array(
+		'home' => array( 'keyword' => 'asesoría fiscal y de cumplimiento', 'description' => 'Asesoría fiscal y de cumplimiento para empresas privadas de salud y manufactura, de una firma de Chicago donde un socio dirige cada encargo.', 'title' => 'Asesoría fiscal y de cumplimiento en Chicago %sep% %sitename%' ),
+		'services' => array( 'keyword' => 'servicios', 'description' => 'Nuestros servicios: asesoría fiscal y riesgo y cumplimiento, dos especialidades que trabajan juntas, con honorarios fijos por etapa.', 'title' => 'Servicios: asesoría fiscal, riesgo y cumplimiento %sep% %sitename%' ),
+		'service-tax' => array( 'keyword' => 'asesoría fiscal', 'description' => 'Asesoría fiscal para empresas privadas y sus propietarios: declaraciones federales y estatales, créditos por investigación, impuesto sobre las ventas y auditorías del IRS.' ),
+		'service-risk' => array( 'keyword' => 'riesgo y cumplimiento', 'description' => 'Riesgo y cumplimiento para empresas medianas: diseño y prueba de controles, preparación para SOC 2, análisis de riesgos HIPAA y auditoría interna.' ),
+		'industries' => array( 'keyword' => 'sectores', 'description' => 'Dos sectores que conocemos a fondo: los prestadores de salud y los fabricantes son ocho de cada diez de nuestros clientes.', 'title' => 'Sectores: salud y manufactura %sep% %sitename%' ),
+		'industry-health' => array( 'keyword' => 'salud', 'description' => 'Impuestos y cumplimiento en salud: grupos médicos, centros de cirugía ambulatoria, salud conductual, atención domiciliaria y empresas de facturación.', 'title' => 'Impuestos y cumplimiento en salud %sep% %sitename%' ),
+		'industry-mfg' => array( 'keyword' => 'manufactura', 'description' => 'Impuestos y controles en manufactura: créditos por investigación, impuesto sobre las ventas en equipos, condiciones de los préstamos y normas de defensa.', 'title' => 'Impuestos y controles en manufactura %sep% %sitename%' ),
+		'about' => array( 'keyword' => 'firma independiente', 'description' => 'Meridian Advisory es una firma independiente de Chicago fundada en 2009. Hoy somos 46 personas, y un socio sigue dirigiendo cada encargo.', 'title' => 'Una firma independiente de Chicago desde 2009 %sep% %sitename%' ),
+		'contact' => array( 'keyword' => 'hable con un socio', 'description' => 'Hable con un socio sobre su consulta fiscal o de cumplimiento. Respondemos en un día hábil, y la primera conversación no tiene costo.', 'title' => 'Hable con un socio %sep% %sitename%' ),
+		'privacy' => array( 'keyword' => 'política de privacidad', 'description' => 'Nuestra política de privacidad: qué información recoge este sitio a través del formulario de contacto, cómo la usamos y qué opciones tiene usted.' ),
+		'insights' => array( 'keyword' => 'análisis', 'description' => 'Notas breves de nuestros socios sobre impuestos, controles y cumplimiento para empresas de salud y manufactura.' ),
+		'insight-section-174' => array( 'keyword' => 'gastos de investigación', 'description' => 'La Sección 174 al cierre del año: los gastos de investigación nacionales vuelven a deducirse en el año en que se pagan. Qué significa para su declaración de 2026.' ),
+		'insight-hipaa' => array( 'keyword' => 'HIPAA', 'description' => 'Cinco hallazgos que vemos en casi todos los análisis de riesgos HIPAA de grupos médicos y centros de cirugía. La mayoría cuesta poco corregirlos.' ),
+		'insight-lender-controls' => array( 'keyword' => 'banco', 'description' => 'Qué buscan los bancos en los controles internos de un fabricante antes de una refinanciación: inventarios, cuentas por cobrar, cortes y separación de funciones.' ),
 	);
 }

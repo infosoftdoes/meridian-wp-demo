@@ -25,17 +25,21 @@ function meridian_seed_run(): array {
 	update_option( 'rank_math_registration_skip', true );
 	update_option( 'rank_math_wizard_completed', true );
 	// Polylang sends the first admin page load within 30 seconds of activation to its setup
-	// wizard. The seed sets the languages up itself, so that redirect only gets in the way.
+	// wizard, and shows a "Run the Setup Wizard" notice until it is dismissed. The seed sets the
+	// languages up itself, so both only get in the way.
 	delete_transient( 'pll_activation_redirect' );
+	meridian_seed_dismiss_polylang_wizard();
 	// If Rank Math has not saved its module list yet, start from its defaults rather than
 	// writing 'acf' alone, which would switch off rich-snippet (the FAQ schema) and the rest.
 	$stored  = array_values( array_filter( (array) get_option( 'rank_math_modules', array() ) ) );
 	$modules = $stored ? $stored : array( 'link-counter', 'analytics', 'seo-analysis', 'sitemap', 'rich-snippet', 'woocommerce', 'buddypress', 'bbpress', 'acf', 'web-stories', 'content-ai', 'instant-indexing' );
-	$wanted  = array_values( array_unique( array_merge( $modules, array( 'rich-snippet', 'acf' ) ) ) );
+	// Content AI needs a Rank Math account, so in the demo its editor badge would sit at a red 0/100.
+	$wanted = array_values( array_diff( array_unique( array_merge( $modules, array( 'rich-snippet', 'acf' ) ) ), array( 'content-ai' ) ) );
 	if ( $wanted !== $stored ) {
 		update_option( 'rank_math_modules', $wanted );
 	}
 
+	meridian_seed_admin_preferences();
 	meridian_seed_languages();
 	meridian_seed_remove_default_forms();
 	meridian_seed_remove_default_content();
@@ -51,6 +55,69 @@ function meridian_seed_run(): array {
 		'images'    => $images,
 		'content'   => $content,
 	);
+}
+
+/**
+ * Mark Polylang's setup-wizard notice dismissed, the same way its own Skip button does
+ * (PLL_Admin_Notices::dismiss(), option pll_dismissed_notices).
+ */
+function meridian_seed_dismiss_polylang_wizard(): void {
+	if ( class_exists( 'PLL_Admin_Notices' ) ) {
+		PLL_Admin_Notices::dismiss( 'wizard' );
+		return;
+	}
+	$dismissed = (array) get_option( 'pll_dismissed_notices', array() );
+	if ( ! in_array( 'wizard', $dismissed, true ) ) {
+		$dismissed[] = 'wizard';
+		update_option( 'pll_dismissed_notices', $dismissed );
+	}
+}
+
+/**
+ * The site's administrator: the "admin" login Playground creates, else the first administrator.
+ * The seed runs with no current user, so it looks the account up explicitly.
+ */
+function meridian_seed_admin_id(): int {
+	$user = get_user_by( 'login', 'admin' );
+	if ( ! $user ) {
+		$admins = get_users(
+			array(
+				'role'    => 'administrator',
+				'number'  => 1,
+				'orderby' => 'ID',
+			)
+		);
+		$user   = $admins ? $admins[0] : null;
+	}
+	return $user ? (int) $user->ID : 0;
+}
+
+/**
+ * Turn off the editor welcome guides for the administrator, so the first editor visit opens on
+ * the page itself. Stored where the block editor keeps them: the wp_persisted_preferences user
+ * meta, one array per editor scope plus a _modified time.
+ */
+function meridian_seed_admin_preferences(): void {
+	$admin = meridian_seed_admin_id();
+	if ( ! $admin ) {
+		return;
+	}
+	global $wpdb;
+	$key   = $wpdb->get_blog_prefix() . 'persisted_preferences';
+	$prefs = get_user_meta( $admin, $key, true );
+	$prefs = is_array( $prefs ) ? $prefs : array();
+	$off   = array(
+		'core/edit-post' => array( 'welcomeGuide', 'welcomeGuideTemplate' ),
+		'core/edit-site' => array( 'welcomeGuide', 'welcomeGuideStyles', 'welcomeGuidePage', 'welcomeGuideTemplate' ),
+	);
+	foreach ( $off as $scope => $names ) {
+		$prefs[ $scope ] = (array) ( $prefs[ $scope ] ?? array() );
+		foreach ( $names as $name ) {
+			$prefs[ $scope ][ $name ] = false;
+		}
+	}
+	$prefs['_modified'] = gmdate( 'Y-m-d\TH:i:s.v\Z' );
+	update_user_meta( $admin, $key, $prefs );
 }
 
 /**
@@ -277,8 +344,16 @@ function meridian_seed_page_tree(): array {
 		'contact'         => '',
 		'privacy'         => '',
 		'insights'        => '',
-		'stress'          => '',
-	);
+	) + ( meridian_seed_with_stress_page() ? array( 'stress' => '' ) : array() );
+}
+
+/**
+ * The private "Layout test" page (9 cards, 12 FAQs, long copy) is for the local test suite only.
+ * blueprint.local.json defines MERIDIAN_DEMO_STRESS before it runs the seed; the public
+ * blueprint does not, so the shared demo never shows the page.
+ */
+function meridian_seed_with_stress_page(): bool {
+	return defined( 'MERIDIAN_DEMO_STRESS' ) && MERIDIAN_DEMO_STRESS;
 }
 
 /** Content for one language. */
@@ -320,7 +395,8 @@ function meridian_seed_find_post( string $key, string $lang, string $type = 'pag
 
 /** Insert or update one post, tag it with its seed key and language. */
 function meridian_seed_upsert( string $key, string $lang, array $args ): int {
-	$id = meridian_seed_find_post( $key, $lang, $args['post_type'] );
+	$args['post_author'] = meridian_seed_admin_id();
+	$id                  = meridian_seed_find_post( $key, $lang, $args['post_type'] );
 	if ( $id ) {
 		$args['ID'] = $id;
 		wp_update_post( wp_slash( $args ) );
@@ -427,10 +503,34 @@ function meridian_seed_content( array $forms, array $images ): array {
 	foreach ( array_keys( $draft['en']['posts'] ) as $key ) {
 		pll_save_post_translations( $ids[ $key ] );
 	}
+	foreach ( $langs as $lang ) {
+		meridian_seed_seo_meta( $draft[ $lang ]['seo'], $ids, $lang );
+	}
 
 	// The dev state endpoint reads the English page IDs from here.
 	update_option( 'meridian_seed_pages', array_map( fn( $pair ) => $pair['en'], array_intersect_key( $ids, meridian_seed_page_tree() ) ) );
 	return $ids;
+}
+
+/**
+ * Rank Math focus keyword, meta description and SEO title for each seeded page and post.
+ *
+ * @param array  $seo  Seed key => keyword, description and optional title (content-{lang}.php).
+ * @param array  $ids  Seed key => post IDs per language.
+ * @param string $lang Language slug.
+ */
+function meridian_seed_seo_meta( array $seo, array $ids, string $lang ): void {
+	foreach ( $seo as $key => $meta ) {
+		$id = (int) ( $ids[ $key ][ $lang ] ?? 0 );
+		if ( ! $id ) {
+			continue;
+		}
+		update_post_meta( $id, 'rank_math_focus_keyword', $meta['keyword'] );
+		update_post_meta( $id, 'rank_math_description', $meta['description'] );
+		if ( ! empty( $meta['title'] ) ) {
+			update_post_meta( $id, 'rank_math_title', $meta['title'] );
+		}
+	}
 }
 
 /*

@@ -25,6 +25,7 @@
 	letter-spacing: -0.01em;
 	color: var(--wp--preset--color--ink);
 	text-decoration: none;
+	white-space: nowrap;
 }
 
 .meridian-brand::before {
@@ -147,13 +148,18 @@ a.meridian-brand:hover {
 	top: 6px;
 }
 
-@media (max-width: 781px) {
+/* Brand and full menu on one row need about 1050px in Spanish, so the header collapses below 1100px. */
+@media (max-width: 1099px) {
 	.meridian-header__inner {
 		flex-wrap: wrap;
+		gap: var(--wp--preset--spacing--20);
 	}
 
 	.meridian-header.has-js .meridian-nav-toggle {
 		display: inline-flex;
+		flex: none;
+		gap: 0.5rem;
+		padding: 0.55rem 0.75rem;
 	}
 
 	.meridian-header__panel {
@@ -187,5 +193,12 @@ a.meridian-brand:hover {
 
 	.meridian-lang ul {
 		padding-bottom: var(--wp--preset--spacing--20);
+	}
+}
+
+/* Narrow phones: a smaller name keeps the brand and the Menu button on one row. */
+@media (max-width: 379px) {
+	.meridian-header .meridian-brand {
+		font-size: var(--wp--preset--font-size--base);
 	}
 }

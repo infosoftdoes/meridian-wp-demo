@@ -1,6 +1,6 @@
 <?php
 /**
- * Page title: the h1 for every view that has no Hero. A Hero renders the h1 itself.
+ * Page title: the h1 for every view that has no Hero with a heading. Such a Hero renders the h1 itself.
  *
  * Singular views use the post's title. The posts page, archives, search and 404 come
  * through index.html and 404.html, so they get their own title (and the posts page its excerpt).
@@ -35,7 +35,7 @@ if ( is_404() ) {
 } else {
 	$post_id = (int) ( $block->context['postId'] ?? get_the_ID() );
 	$post    = $post_id ? get_post( $post_id ) : null;
-	if ( ! $post || has_block( 'meridian/hero', $post ) ) {
+	if ( ! $post || meridian_has_hero_heading( $post ) ) {
 		return;
 	}
 	$title = get_the_title( $post );

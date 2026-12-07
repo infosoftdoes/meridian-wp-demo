@@ -21,7 +21,7 @@ $bg_id   = (int) get_field( 'background' );
 $bg      = $bg_id ? meridian_image( $bg_id, 'full', 'meridian-hero__bg' ) : '';
 $tag     = meridian_hero_heading_tag( $is_preview );
 
-$classes = 'meridian-hero meridian-hero--' . $style . ( $bg ? ' has-bg' : '' ) . ' alignfull';
+$classes = 'meridian-hero meridian-hero--' . $style . ( $bg ? ' has-bg' : '' ) . ( mb_strlen( $heading ) > 70 ? ' meridian-hero--long' : '' ) . ' alignfull';
 $anchor  = ! empty( $block['anchor'] ) ? ' id="' . esc_attr( $block['anchor'] ) . '"' : '';
 ?>
 <section<?php echo $anchor; // phpcs:ignore ?> class="<?php echo esc_attr( $classes ); ?>">

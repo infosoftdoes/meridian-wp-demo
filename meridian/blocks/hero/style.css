@@ -51,6 +51,35 @@
 	text-transform: uppercase;
 }
 
+/*
+ * Over a photo the overlay can sit on a white pixel (70% ink over white) or a black one (80% sand
+ * over black). Orange text fails 4.5:1 there (1.75:1 and 3.2:1), so the eyebrow takes a tint that
+ * passes in the worst case (sand with 10% accent: 4.9:1; ink: 9.1:1) and the orange moves to a
+ * short rule in front of it.
+ */
+.meridian-hero.has-bg .meridian-hero__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	color: color-mix(in srgb, var(--wp--preset--color--accent) 10%, var(--wp--preset--color--sand));
+}
+
+.meridian-hero.has-bg .meridian-hero__eyebrow::before {
+	content: "";
+	flex: none;
+	width: 2rem;
+	height: 3px;
+	background: var(--wp--preset--color--accent);
+}
+
+.meridian-hero.has-bg.meridian-hero--light .meridian-hero__eyebrow {
+	color: var(--wp--preset--color--ink);
+}
+
+.meridian-hero.has-bg.meridian-hero--light .meridian-hero__eyebrow::before {
+	background: var(--wp--preset--color--accent-deep);
+}
+
 .meridian-hero__heading {
 	max-width: 18ch;
 	margin: 0;
@@ -75,4 +104,11 @@
 	flex-wrap: wrap;
 	gap: 1rem;
 	margin-top: var(--wp--preset--spacing--40);
+}
+
+/* A very long heading drops a size step so the buttons stay in the first screen. */
+.meridian-hero--long .meridian-hero__heading {
+	max-width: 32ch;
+	font-size: var(--wp--preset--font-size--x-large);
+	line-height: 1.15;
 }

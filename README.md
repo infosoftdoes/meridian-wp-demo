@@ -11,10 +11,12 @@ It runs in your browser on WordPress Playground, logged in as an administrator. 
 ## What to try
 
 - Open any page in the editor and look at the sidebar. Each section (hero, cards, steps, FAQ, stats, testimonial, contact) is edited through plain fields, not styling controls.
+- In the editor the page title shows above the hero. That is standard WordPress: on the live page the hero's heading is the page's main title, so the separate title is hidden there.
 - Add, remove and reorder cards, steps or FAQ items and watch the page update.
 - Switch to Español with the language switcher in the header. Every page has a Spanish twin.
 - Submit the contact form, then open Fluent Forms > Entries to see it arrive.
 - View the source of a page with FAQs and look for the FAQ schema in the page markup.
+- Check the Rank Math score in the editor toolbar. Every page has a focus keyword and meta description, and Rank Math reads the text inside the section blocks.
 
 ## Plugins used
 
@@ -27,7 +29,7 @@ All free, all from wordpress.org:
 
 ## A note on the Spanish copy
 
-The Spanish text was written by us for this demo and has not had a native review. A real launch needs one.
+The Spanish text was written by us for this demo and has not had a native review. A real launch needs one. That review should also settle the number style: the Spanish pages currently mix European separators ("1.100", "1,4 millones") with the US dollar sign ("US$61").
 
 ## How we'd apply your design
 

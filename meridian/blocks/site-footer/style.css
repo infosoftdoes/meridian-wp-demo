@@ -18,7 +18,7 @@
 
 .meridian-footer__inner {
 	display: grid;
-	grid-template-columns: 1.3fr 1.5fr 1fr;
+	grid-template-columns: 1.5fr 1.5fr 1fr;
 	gap: var(--wp--preset--spacing--40);
 	max-width: var(--wp--style--global--wide-size, 1200px);
 	margin: 0 auto;
@@ -26,6 +26,7 @@
 
 .meridian-footer .meridian-brand {
 	font-size: var(--wp--preset--font-size--x-large);
+	white-space: nowrap;
 	color: var(--wp--preset--color--paper);
 }
 
@@ -81,6 +82,17 @@
 	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--sand) 25%, transparent);
 	font-size: var(--wp--preset--font-size--small);
 	color: color-mix(in srgb, var(--wp--preset--color--sand) 70%, transparent);
+}
+
+/* Below 960px the brand column gets the full row, so the one-line name always fits. */
+@media (max-width: 959px) {
+	.meridian-footer__inner {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.meridian-footer__brand {
+		grid-column: 1 / -1;
+	}
 }
 
 @media (max-width: 781px) {

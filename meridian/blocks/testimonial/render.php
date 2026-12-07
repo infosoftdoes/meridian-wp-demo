@@ -22,7 +22,7 @@ $photo   = meridian_image( (int) get_field( 'photo' ) ?: null, 'thumbnail', 'mer
 // Initials: first letters of up to two words of the name, uppercase. No name, no disc.
 $initials = '';
 if ( ! $photo && '' !== $name ) {
-	foreach ( array_slice( preg_split( '/\s+/u', $name ), 0, 2 ) as $word ) {
+	foreach ( array_slice( preg_split( '/\s+/u', $name ) ?: array(), 0, 2 ) as $word ) {
 		$initials .= mb_strtoupper( mb_substr( $word, 0, 1 ) );
 	}
 }

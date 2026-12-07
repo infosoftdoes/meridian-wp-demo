@@ -227,7 +227,7 @@ function meridian_content_en( callable $url, array $img, int $form ): array {
 						array( 'figure' => '1,100', 'label' => 'Federal and state returns filed each year' ),
 						array( 'figure' => '$61M', 'label' => 'Research credits claimed since 2015' ),
 						array( 'figure' => '31', 'label' => 'States where our clients file' ),
-						array( 'figure' => '0', 'label' => 'Research credit claims fully disallowed on exam' ),
+						array( 'figure' => '210', 'label' => 'Research credit studies completed since 2015' ),
 					),
 				)
 			),
@@ -755,5 +755,31 @@ function meridian_content_en( callable $url, array $img, int $form ): array {
 	return array(
 		'pages' => $pages,
 		'posts' => $posts,
+		'seo'   => meridian_seo_en(),
+	);
+}
+
+/**
+ * Rank Math focus keyword, meta description and, where the page title lacks the keyword, SEO
+ * title per seed key (English). The seed stores them as post meta.
+ *
+ * @return array<string,array<string,string>>
+ */
+function meridian_seo_en(): array {
+	return array(
+		'home' => array( 'keyword' => 'tax and compliance advice', 'description' => 'Tax and compliance advice for privately held healthcare and manufacturing companies, from a Chicago firm where a partner leads every engagement.', 'title' => 'Tax and compliance advice in Chicago %sep% %sitename%' ),
+		'services' => array( 'keyword' => 'services', 'description' => 'Our services: tax advisory and risk and compliance, two practices that work side by side, with a fixed fee agreed for every stage.', 'title' => 'Services: tax advisory, risk and compliance %sep% %sitename%' ),
+		'service-tax' => array( 'keyword' => 'tax advisory', 'description' => 'Tax advisory for privately held companies and their owners: federal and multistate returns, research credits, sales and use tax and IRS examinations.' ),
+		'service-risk' => array( 'keyword' => 'risk and compliance', 'description' => 'Risk and compliance work for mid-size companies: control design and testing, SOC 2 readiness, HIPAA risk analysis and outsourced internal audit.' ),
+		'industries' => array( 'keyword' => 'industries', 'description' => 'Two industries, known in detail: healthcare providers and manufacturers make up eight in ten of our clients.', 'title' => 'Industries: healthcare and manufacturing %sep% %sitename%' ),
+		'industry-health' => array( 'keyword' => 'healthcare', 'description' => 'Healthcare tax and compliance for physician groups, surgery centers, behavioral health and home health agencies, and the billing companies that serve them.', 'title' => 'Healthcare tax and compliance %sep% %sitename%' ),
+		'industry-mfg' => array( 'keyword' => 'manufacturing', 'description' => 'Manufacturing tax and controls for private manufacturers: research credits, sales tax on equipment, lender covenants and defense supplier rules.', 'title' => 'Manufacturing tax and controls %sep% %sitename%' ),
+		'about' => array( 'keyword' => 'independent Chicago firm', 'description' => 'Meridian Advisory is an independent Chicago firm founded in 2009. Today we are 46 people, and a partner still leads every engagement.', 'title' => 'An independent Chicago firm since 2009 %sep% %sitename%' ),
+		'contact' => array( 'keyword' => 'talk to a partner', 'description' => 'Talk to a partner about your tax or compliance question. A partner replies within one business day, and the first conversation is free.', 'title' => 'Talk to a partner %sep% %sitename%' ),
+		'privacy' => array( 'keyword' => 'privacy policy', 'description' => 'Our privacy policy: what information this website collects through the contact form, how we use it and the choices you have.' ),
+		'insights' => array( 'keyword' => 'insights', 'description' => 'Short notes from our partners on tax, controls and compliance for healthcare and manufacturing companies.' ),
+		'insight-section-174' => array( 'keyword' => 'research costs', 'description' => 'Section 174 at year-end: domestic research costs are deductible in the year they are paid again. What that means for your 2026 return.' ),
+		'insight-hipaa' => array( 'keyword' => 'HIPAA', 'description' => 'Five findings we see in almost every HIPAA risk analysis for physician groups, surgery centers and behavioral health providers.' ),
+		'insight-lender-controls' => array( 'keyword' => 'lender', 'description' => 'What lenders look for in a manufacturer\'s internal controls before a refinancing: inventory counts, receivables, cutoff and segregation of duties.' ),
 	);
 }

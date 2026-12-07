@@ -40,10 +40,11 @@
 	color: var(--wp--preset--color--slate);
 }
 
-/* Desktop: steps sit in one row, each numeral followed by a rule that joins it to the next step. */
+/* Desktop: up to four steps per row, each numeral followed by a rule that joins it to the next
+   step in the same row. A fifth step and beyond wrap onto a new row. */
 @media (min-width: 900px) {
 	.meridian-steps__list {
-		grid-template-columns: repeat(var(--steps), minmax(0, 1fr));
+		grid-template-columns: repeat(min(var(--steps), 4), minmax(0, 1fr));
 		gap: var(--wp--preset--spacing--30);
 	}
 
@@ -60,7 +61,8 @@
 		background: var(--wp--preset--color--ink);
 	}
 
-	.meridian-step:last-child .meridian-step__num::after {
+	.meridian-step:last-child .meridian-step__num::after,
+	.meridian-step:nth-child(4n) .meridian-step__num::after {
 		display: none;
 	}
 }

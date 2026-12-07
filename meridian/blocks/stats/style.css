@@ -39,3 +39,18 @@
 	text-transform: uppercase;
 	color: color-mix(in srgb, var(--wp--preset--color--sand) 78%, transparent);
 }
+
+/* Phones: two narrow columns. Labels drop the caps and tracking so long words such as
+   "Declaraciones" fit whole on a line instead of breaking mid-word. */
+@media (max-width: 599px) {
+	.meridian-stat {
+		padding-left: var(--wp--preset--spacing--20);
+	}
+
+	.meridian-stat__label {
+		font-size: var(--wp--preset--font-size--small);
+		letter-spacing: 0;
+		text-transform: none;
+		line-height: 1.4;
+	}
+}

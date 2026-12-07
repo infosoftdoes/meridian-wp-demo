@@ -91,9 +91,10 @@ a.meridian-btn--outline:hover {
 	margin-block-start: 0;
 }
 
-/* Insights list (index.html): one row per post, a strong title and its excerpt. */
+/* Insights list (index.html): one row per post, a strong title and its excerpt, in the same
+   reading column as the page title above it. */
 .meridian-post-list {
-	width: min(100% - 2 * var(--wp--style--root--padding-left, 0px), var(--wp--style--global--wide-size, 1200px));
+	width: min(100% - 2 * var(--wp--style--root--padding-left, 0px), var(--wp--style--global--content-size, 760px));
 	margin: 0 auto;
 	padding-bottom: var(--wp--preset--spacing--60);
 }
@@ -143,4 +144,32 @@ a.meridian-btn--outline:hover {
 
 .meridian-post-list .wp-block-post-excerpt__excerpt {
 	margin: 0;
+}
+
+/*
+ * Safety net only: a single word wider than its line (a long URL, an odd compound) breaks instead of
+ * widening the page. Ordinary words never split, because break-word only acts on a word that cannot
+ * fit; `anywhere` also shrank min-content widths and split words like "investigación" on phones.
+ */
+.meridian-hero__heading,
+.meridian-hero__intro,
+.meridian-section__heading,
+.meridian-section__intro,
+.meridian-card__title,
+.meridian-card__text,
+.meridian-faq__question,
+.meridian-faq__answer,
+.meridian-stat__figure,
+.meridian-stat__label,
+.meridian-step__title,
+.meridian-step__text,
+.meridian-testimonial__quote,
+.meridian-testimonial__name,
+.meridian-testimonial__byline,
+.meridian-text-image__heading,
+.meridian-text-image__text,
+.meridian-contact__text,
+.meridian-contact__detail,
+.meridian-page-title__lede {
+	overflow-wrap: break-word;
 }
